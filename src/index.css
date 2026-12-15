@@ -20,9 +20,11 @@ body {
 }
 /* Fixed texture on its own compositor layer: avoids repainting on every scroll frame */
 body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: url('/images/texture.webp') center / cover no-repeat;
-  will-change: transform;
+  content: ''; position: fixed; top: 0; left: 0; width: 100%; z-index: -1; pointer-events: none;
+  /* Fixed to the largest viewport height so mobile address-bar show/hide never resizes it (that caused the jump) */
+  height: 100vh; height: 100lvh;
+  background: url('/images/texture.webp') center top / cover no-repeat;
+  transform: translateZ(0);
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
